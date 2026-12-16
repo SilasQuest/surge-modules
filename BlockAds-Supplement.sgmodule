@@ -1,9 +1,9 @@
 #!name = 去广告补强 | 滴滴/高德/知乎/贴吧/电信
-#!desc = 配合单个 App 去广告模块使用，补滴滴首页（私有 TCP 通道阻断+homepage 过滤+脚本）、高德开屏、知乎补强 v5（含全局拒绝 QUIC，其他 App 会回退 TCP）、百度贴吧、中国电信开屏（fmz200 分拆版）、航旅纵横开屏整域拦截。装在模块列表最下方（越靠下优先级越高）。与 BlockAds-Slim 合并版二选一，不要同时启用。
+#!desc = 配合单个 App 去广告模块使用，补滴滴首页（私有 TCP 通道阻断+homepage 过滤+脚本）、高德开屏、知乎补强 v5 弱一档（无全局拒绝 QUIC，只拒知乎域名 QUIC，不影响其他 App）、百度贴吧、中国电信开屏（fmz200 分拆版）、航旅纵横开屏整域拦截。装在模块列表最下方（越靠下优先级越高）。与 BlockAds-Slim 合并版二选一，不要同时启用。
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna 杏九 奶思
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-17（源版 thNylHx 2026-12-14 / fmz200 2026-12-12，电信取 fmz200 分拆版 ChinaTelecom 2026-11-11；条目抽自 BlockAds-Slim 对应段）
+#!date = 2026-12-17（知乎调弱一档：删全局 PROTOCOL,QUIC,REJECT，只保留知乎域名 QUIC 拒绝；源版 thNylHx 2026-12-14 / fmz200 2026-12-12，电信取 fmz200 分拆版 ChinaTelecom 2026-11-11；条目抽自 BlockAds-Slim 对应段）
 #!arguments=百度贴吧_per_filter_video_thread:"true"
 #!arguments-desc=百度贴吧_per_filter_video_thread: 拦截推荐页面视频帖\n此项决定是否拦截首页推荐标签下的视频帖\n可选值: true, false
 
@@ -17,8 +17,7 @@ force-http-engine-hosts = %APPEND% *.zhihu.com
 
 [Rule]
 
-# 知乎补强 v5（合并）
-PROTOCOL,QUIC,REJECT
+# 知乎补强 v5（合并，弱一档：无全局拒 QUIC，只拒知乎域名 QUIC）
 AND,((DOMAIN-SUFFIX,zhihu.com),(PROTOCOL,QUIC)),REJECT
 USER-AGENT,"AVOS*",REJECT
 DOMAIN,appcloud.zhihu.com,REJECT
