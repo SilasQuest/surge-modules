@@ -3,7 +3,7 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna 杏九
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-16（源版 thNylHx 2026-12-14 / fmz200 2026-12-12；删 Jump，新增大众点评、酷安、抖音、飞猪、航旅纵横、哔哩哔哩；补高德/滴滴/闲鱼 fmz200 独有条目；修航旅纵横开屏 MITM 缺 startup/discardrp，补滴滴 fmz200 脚本 4 条；航旅纵横开屏整域拦截 startup/discardrp；滴滴私有 TCP 通道阻断 gwp 裸 IP/ASN+25641，homepage jq pattern 放宽）
+#!date = 2026-12-16（源版 thNylHx 2026-12-14 / fmz200 2026-12-12；删 Jump，新增大众点评、酷安、抖音、飞猪、航旅纵横、哔哩哔哩；补高德/滴滴/闲鱼 fmz200 独有条目；修航旅纵横开屏 MITM 缺 startup/discardrp，补滴滴 fmz200 脚本 4 条；航旅纵横开屏整域拦截 startup/discardrp；滴滴私有 TCP 通道阻断 gwp 裸 IP/ASN+25641，homepage jq pattern 放宽；补用户实测裸 IP 116.85.2.41、117.51.168.13）
 #!arguments=百度贴吧_per_filter_video_thread:"true",logLevel:"error",sponsorBlock:true
 #!arguments-desc=百度贴吧_per_filter_video_thread: 拦截推荐页面视频帖\n此项决定是否拦截首页推荐标签下的视频帖\n可选值: true, false\n\nlogLevel: 哔哩哔哩脚本日志等级\n可选值: "error", "warn", "info", "debug"\n\nsponsorBlock: 哔哩哔哩空降助手\n可选值: true, false
 
@@ -55,6 +55,8 @@ IP-CIDR,116.85.1.0/32,REJECT,no-resolve
 IP-CIDR,116.85.1.17/32,REJECT,no-resolve
 IP-CIDR,116.85.1.22/32,REJECT,no-resolve
 IP-CIDR,116.85.3.25/32,REJECT,no-resolve
+IP-CIDR,116.85.2.41/32,REJECT,no-resolve
+IP-CIDR,117.51.168.13/32,REJECT,no-resolve
 AND,((IP-ASN,45090,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
 AND,((IP-ASN,55990,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
 AND,((IP-ASN,63646,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
