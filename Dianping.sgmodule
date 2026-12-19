@@ -9,6 +9,9 @@
 
 [Rule]
 AND,((DOMAIN,mapi.dianping.com),(PROTOCOL,QUIC)),REJECT
+IP-CIDR,202.90.110.48/32,REJECT,no-resolve,pre-matching
+IP-CIDR,202.90.110.46/32,REJECT,no-resolve,pre-matching
+IP-CIDR,202.90.108.13/32,REJECT,no-resolve,pre-matching
 
 [URL Rewrite]
 ^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin - reject
