@@ -1,0 +1,14 @@
+#!name=IP 检测工具箱 Pro
+#!desc=聚合 CleanIP、CheckMyIP、cdnping、IPPure、Net.Coffee、ping123、IPFinal 七站检测出口 IP 纯净度，另有解锁能力、入口落地两个面板。由 RikkaSaiko1 的 Loon 版转换，检测请求按 Policy 参数指定的策略组走。
+#!category=网络检测
+#!arguments=Policy:Proxy,TargetIP:auto,TimeoutSec:10,MaskIP:false,Notify:false,DebugLog:false
+#!arguments-desc=Policy 检测走的策略组（默认 Proxy）；TargetIP 指定 IP（auto 为自动检测当前出口）；TimeoutSec 单站超时秒数（默认 10）；MaskIP IP 遮掩 true/false；Notify 结果通知 true/false；DebugLog 调试日志 true/false
+[Panel]
+IP-Purity = script-name=IP-Purity, title=IP 纯净度检测, content=刷新中…, style=info, update-interval=0
+IP-Unlock = script-name=IP-Unlock, title=解锁能力检测, content=刷新中…, style=info, update-interval=0
+IP-Route = script-name=IP-Route, title=入口落地, content=刷新中…, style=info, update-interval=0
+
+[Script]
+IP-Purity = type=generic, timeout=120, argument=policy={{{Policy}}}&targetIP={{{TargetIP}}}&timeoutSec={{{TimeoutSec}}}&maskIP={{{MaskIP}}}&notify={{{Notify}}}&debugLog={{{DebugLog}}}, script-path=https://raw.githubusercontent.com/SilasQuest/surge-modules/main/ip-toolbox-surge.js
+IP-Unlock = type=generic, timeout=120, argument=policy={{{Policy}}}&mode=unlock&maskIP={{{MaskIP}}}&notify={{{Notify}}}&debugLog={{{DebugLog}}}, script-path=https://raw.githubusercontent.com/SilasQuest/surge-modules/main/ip-toolbox-surge.js
+IP-Route = type=generic, timeout=120, argument=policy={{{Policy}}}&mode=route&maskIP={{{MaskIP}}}&notify={{{Notify}}}&debugLog={{{DebugLog}}}, script-path=https://raw.githubusercontent.com/SilasQuest/surge-modules/main/ip-toolbox-surge.js
