@@ -76,7 +76,7 @@ var PANEL_ICON = MODE === 'unlock' ? 'lock.open.fill' : MODE === 'route' ? 'arro
 var CONFIG = {
     timeoutMs: Math.max(1000, Math.min(30000, (Number(ARG.timeoutSec) || 10) * 1000)),
     debug: argBool(ARG.debugLog),
-    targetIP: (typeof ARG.targetIP === 'string') ? ARG.targetIP.trim() : '',
+    targetIP: (typeof ARG.targetIP === 'string' && ARG.targetIP.trim().toLowerCase() !== 'auto') ? ARG.targetIP.trim() : '',
     maskIP: argBool(ARG.maskIP),
     mcpToken: (typeof ARG.mcpToken === 'string') ? ARG.mcpToken.trim() : '',
     notify: argBool(ARG.notify)
